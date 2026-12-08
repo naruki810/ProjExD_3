@@ -142,7 +142,13 @@ class Bomb:
         screen.blit(self.img, self.rct)
 
 class Score:
+    """
+    打ち落とした爆弾の数を表示するスコアに関するクラス
+    """
     def __init__(self):
+        """
+        スコア表示用のフォント・色・初期値・座標を設定する
+        """
         self.font = pg.font.Font(None, 50)
         self.color = (0, 0, 255)
         self.score = 0
@@ -151,11 +157,22 @@ class Score:
         self.rct.center = (100, HEIGHT - 50)
 
     def update(self, screen: pg.Surface):
+        """
+        現在のスコアを描画する
+        引数 screen：画面Surface
+        """
         self.img = self.font.render(f"Score: {self.score}", True, self.color)
         screen.blit(self.img, self.rct)
 
 class Explosion:
+    """
+    爆弾が爆発した際のエフェクトに関するクラス
+    """
     def __init__(self, bomb: "Bomb"):
+        """
+        爆発エフェクト用の画像リスト・座標・表示時間を設定する
+        引数 bomb：爆発する爆弾(Bombインスタンス)
+        """
         img = pg.image.load("fig/explosion.gif")
         self.imgs = [img, pg.transform.flip(img, True, True),]
         self.rct = self.imgs[0].get_rect()
@@ -163,6 +180,10 @@ class Explosion:
         self.life = 20
 
     def update(self, screen: pg.Surface):
+        """
+        爆発経過時間を減らし、残り時間に応じて画像を切り替えて描画する
+        引数 screen：画面Surface
+        """
         self.life -= 1
         if self.life > 0:
             idx = (self.life // 3) % len(self.imgs)
